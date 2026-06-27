@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Diving Indonesia | Tech Diving Gili Trawangan - Blue Marlin Advanced Diving</title>
+<meta name="description" content="Advanced technical diving courses in Indonesia at Blue Marlin Dive, Gili Trawangan. Nitrox diving, tech diving, trimix training, and specialized deep diving programs with expert technical instructors.">
+<meta name="keywords" content="technical diving indonesia, tech diving gili trawangan, nitrox diving gili islands, technical diver courses, advanced diving indonesia, trimix training">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #0A2463;
+  --secondary: #00B4D8;
+  --accent: #FB8500;
+  --light: #CAF0F8;
+  --dark: #03045E;
+  --white: #ffffff;
+  --gray: #f4f7fb;
+  --success: #06D6A0;
+  --tech-red: #DC143C;
+  --tech-orange: #FF6B35;
+  --tech-yellow: #F7B801;
+  --gradient-tech: linear-gradient(135deg, #DC143C, #FF6B35);
+  --gradient-deep: linear-gradient(135deg, #001845, #0A2463);
+  --gradient-nitrox: linear-gradient(135deg, #06D6A0, #00B4D8);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a2e;
+  background: var(--white);
+  overflow-x: hidden;
+  line-height: 1.8;
+}
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+/* NAVBAR */
+.navbar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: rgba(3, 4, 94, 0.98);
+  backdrop-filter: blur(20px);
+  padding: 22px 5%;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 40px rgba(0,0,0,0.3);
+  border-bottom: 4px solid var(--tech-red);
+}
+.navbar.scrolled {
+  padding: 16px 5%;
+  background: rgba(3, 4, 94, 0.99);
+  box-shadow: 0 8px 50px rgba(0,0,0,0.4);
+}
+.logo {
+  color: var(--white); font-size: 29px; font-weight: 900;
+  display: flex; align-items: center; gap: 15px;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1.5px;
+}
+.logo i { 
+  color: var(--tech-red); font-size: 36px; 
+  animation: techPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px rgba(220,20,60,0.8));
+}
+@keyframes techPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.nav-links { display: flex; list-style: none; gap: 42px; }
+.nav-links a {
+  color: var(--white); text-decoration: none; font-weight: 700;
+  font-size: 14px; cursor: pointer; transition: 0.3s;
+  position: relative; padding: 8px 0;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  font-size: 13px;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; 
+  width: 0; height: 4px; transform: translateX(-50%);
+  background: var(--tech-red); transition: 0.5s;
+  box-shadow: 0 0 15px var(--tech-red);
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover, .nav-links a.active { 
+  color: var(--tech-red); 
+  text-shadow: 0 0 12px rgba(220,20,60,0.6);
+}
+.menu-toggle { 
+  display: none; color: white; font-size: 32px; 
+  cursor: pointer; background: none; border: none; 
+}
+
+/* PAGE SYSTEM */
+.page { display: none; min-height: 100vh; padding-top: 92px; animation: fadeIn 0.9s ease; }
+.page.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO */
+.hero {
+  height: 100vh; min-height: 750px;
+  background: linear-gradient(135deg, rgba(3,4,94,0.95), rgba(220,20,60,0.85)),
+              url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600') center/cover fixed;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  color: var(--white); position: relative;
+  margin-top: -92px; padding-top: 92px;
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 220px; 
+  background: linear-gradient(to top, rgba(255,255,255,1), transparent);
+}
+.hero::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(circle at 15% 30%, rgba(220,20,60,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 85% 70%, rgba(255,107,53,0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-content { 
+  max-width: 1100px; padding: 35px; z-index: 2; 
+  animation: heroTechEntrance 1.4s ease;
+}
+@keyframes heroTechEntrance {
+  from { opacity: 0; transform: translateY(70px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.hero-badge {
+  display: inline-block; 
+  background: var(--gradient-tech);
+  padding: 15px 38px; border-radius: 45px;
+  font-size: 13px; font-weight: 900; letter-spacing: 3px;
+  margin-bottom: 30px; text-transform: uppercase;
+  box-shadow: 0 15px 50px rgba(220,20,60,0.7);
+  animation: techBadgeGlow 3s ease-in-out infinite;
+  border: 3px solid rgba(255,255,255,0.4);
+  font-family: 'Orbitron', sans-serif;
+}
+@keyframes techBadgeGlow {
+  0%, 100% { box-shadow: 0 15px 50px rgba(220,20,60,0.7); }
+  50% { box-shadow: 0 20px 65px rgba(255,107,53,0.9); }
+}
+.hero h1 {
+  font-size: clamp(2.9rem, 6.8vw, 6.5rem); font-weight: 900;
+  margin-bottom: 32px; line-height: 0.95;
+  text-shadow: 5px 5px 45px rgba(0,0,0,0.9);
+  letter-spacing: -2px;
+  font-family: 'Orbitron', sans-serif;
+}
+.hero h1 span { 
+  background: linear-gradient(90deg, var(--tech-red), var(--tech-orange), var(--tech-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  animation: techGradient 4s ease-in-out infinite;
+  background-size: 200% auto;
+  filter: drop-shadow(0 0 25px rgba(220,20,60,0.9));
+}
+@keyframes techGradient {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+.hero p { 
+  font-size: clamp(1.2rem, 2.7vw, 1.65rem); 
+  margin-bottom: 48px; font-weight: 300; 
+  text-shadow: 3px 3px 25px rgba(0,0,0,0.7);
+  line-height: 1.75; max-width: 980px; 
+  margin-left: auto; margin-right: auto;
+}
+.btn-group { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  padding: 21px 50px; border: none; border-radius: 50px;
+  font-size: 14px; font-weight: 900; cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 1.5px; text-transform: uppercase;
+  position: relative; overflow: hidden;
+  font-family: 'Orbitron', sans-serif;
+}
+.btn::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 0; height: 0; border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  transform: translate(-50%, -50%);
+  transition: width 0.8s, height 0.8s;
+}
+.btn:hover::before {
+  width: 450px; height: 450px;
+}
+.btn-primary {
+  background: var(--gradient-tech);
+  color: white;
+  box-shadow: 0 18px 50px rgba(220,20,60,0.65);
+  border: 3px solid rgba(255,255,255,0.35);
+}
+.btn-primary:hover { 
+  transform: translateY(-8px) scale(1.05); 
+  box-shadow: 0 25px 70px rgba(255,107,53,0.9); 
+}
+.btn-outline {
+  background: transparent; color: var(--tech-red); 
+  border: 3px solid var(--tech-red);
+  box-shadow: 0 0 30px rgba(220,20,60,0.5);
+}
+.btn-outline:hover { 
+  background: var(--tech-red); color: white; 
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 18px 50px rgba(220,20,60,0.7);
+}
+
+/* SECTIONS */
+.section { padding: 115px 5%; }
+.section-title { text-align: center; margin-bottom: 85px; }
+.section-title .subtitle {
+  display: inline-block; 
+  background: linear-gradient(135deg, rgba(220,20,60,0.25), rgba(255,107,53,0.35)); 
+  color: var(--primary);
+  padding: 12px 32px; border-radius: 45px; 
+  font-size: 12px; font-weight: 900; 
+  margin-bottom: 24px; letter-spacing: 3.5px;
+  text-transform: uppercase;
+  box-shadow: 0 6px 30px rgba(220,20,60,0.4);
+  border: 2px solid rgba(220,20,60,0.5);
+  font-family: 'Orbitron', sans-serif;
+}
+.section-title h2 {
+  font-size: clamp(2.7rem, 6vw, 4.5rem); 
+  color: var(--primary);
+  margin-bottom: 26px; font-weight: 900;
+  line-height: 1.05; letter-spacing: -1.5px;
+}
+.section-title p { 
+  color: #666; max-width: 950px; margin: 0 auto; 
+  font-size: 19px; line-height: 1.85; 
+}
+.section-title::after {
+  content: ''; display: block; width: 150px; height: 8px;
+  background: var(--gradient-tech); 
+  margin: 32px auto 0; border-radius: 4px;
+  box-shadow: 0 5px 25px rgba(220,20,60,0.6);
+}
+
+/* TECH COURSE CARDS */
+.tech-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 55px; max-width: 1550px; margin: 0 auto;
+}
+.tech-card {
+  background: white; padding: 55px; border-radius: 32px;
+  box-shadow: 0 22px 70px rgba(0,0,0,0.15);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 4px solid rgba(220,20,60,0.2);
+  position: relative; overflow: hidden;
+}
+.tech-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 12px;
+  background: var(--gradient-tech);
+  transform: scaleX(0); transform-origin: left;
+  transition: 0.8s;
+}
+.tech-card:hover::before { transform: scaleX(1); }
+.tech-card:hover { 
+  transform: translateY(-22px) scale(1.03); 
+  box-shadow: 0 40px 100px rgba(220,20,60,0.45);
+  border-color: var(--tech-red);
+}
+.tech-icon {
+  width: 110px; height: 110px; 
+  background: var(--gradient-tech);
+  border-radius: 50%; display: flex; 
+  align-items: center; justify-content: center;
+  color: white; font-size: 50px; 
+  margin-bottom: 32px;
+  border: 7px solid rgba(220,20,60,0.3);
+  box-shadow: 0 18px 50px rgba(220,20,60,0.6);
+}
+.tech-card h3 { 
+  color: var(--primary); margin-bottom: 22px; 
+  font-size: 31px; font-weight: 900;
+}
+.tech-card p { 
+  color: #555; font-size: 17px; line-height: 1.9; 
+  margin-bottom: 28px;
+}
+.tech-features {
+  list-style: none; margin: 30px 0;
+}
+.tech-features li {
+  padding: 17px 0; display: flex; 
+  align-items: center; gap: 18px; 
+  color: #444; font-size: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+.tech-features li:last-child { border-bottom: none; }
+.tech-features li i { 
+  color: var(--tech-red); font-size: 24px; 
+  min-width: 30px;
+}
+.tech-level {
+  display: inline-block;
+  background: var(--gradient-tech);
+  color: white;
+  padding: 11px 24px;
+  border-radius: 32px;
+  font-size: 14px;
+  font-weight: 900;
+  margin-top: 20px;
+  box-shadow: 0 6px 25px rgba(220,20,60,0.5);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* DEPTH GAUGE SECTION */
+.depth-section {
+  background: var(--gradient-deep);
+  color: white; padding: 120px 5%; 
+  position: relative; overflow: hidden;
+}
+.depth-section::before,
+.depth-section::after {
+  content: ''; position: absolute; 
+  border-radius: 50%; 
+  background: rgba(220,20,60,0.08);
+}
+.depth-section::before {
+  top: -180px; right: -180px;
+  width: 700px; height: 700px;
+}
+.depth-section::after {
+  bottom: -220px; left: -220px;
+  width: 800px; height: 800px;
+}
+.depth-content { 
+  position: relative; z-index: 1; 
+  max-width: 1450px; margin: 0 auto; 
+}
+.depth-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 90px; align-items: center;
+  margin-top: 70px;
+}
+.depth-text h2 {
+  color: var(--tech-red); font-size: 3.5rem;
+  margin-bottom: 28px; font-weight: 900;
+  text-shadow: 0 0 30px rgba(220,20,60,0.8);
+}
+.depth-text p {
+  font-size: 19px; margin-bottom: 24px;
+  opacity: 0.96; line-height: 1.9;
+}
+.depth-text ul {
+  list-style: none; margin: 35px 0;
+}
+.depth-text ul li {
+  padding: 16px 0 16px 55px; position: relative;
+  font-size: 18px;
+}
+.depth-text ul li::before {
+  content: '▶'; position: absolute;
+  left: 0; top: 16px;
+  color: var(--tech-red); font-weight: 900;
+  font-size: 22px;
+  width: 40px; height: 40px;
+  background: rgba(220,20,60,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center;
+  justify-content: center;
+}
+.depth-visual {
+  background: rgba(255,255,255,0.1);
+  border-radius: 28px; padding: 50px;
+  backdrop-filter: blur(10px);
+  border: 4px solid rgba(220,20,60,0.4);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+}
+.depth-levels {
+  display: grid; gap: 28px;
+}
+.depth-level {
+  background: rgba(255,255,255,0.15);
+  padding: 25px; border-radius: 20px;
+  display: flex; align-items: center; gap: 25px;
+  backdrop-filter: blur(5px);
+  border-left: 6px solid var(--tech-red);
+}
+.depth-meter {
+  font-size: 2.8rem; font-weight: 900;
+  color: var(--tech-red);
+  font-family: 'Orbitron', sans-serif;
+  min-width: 100px;
+  text-shadow: 0 0 20px rgba(220,20,60,0.8);
+}
+.depth-info h4 {
+  font-size: 21px; margin-bottom: 8px;
+  font-weight: 800;
+}
+.depth-info p {
+  font-size: 15px; opacity: 0.9;
+  margin: 0;
+}
+
+/* CONTENT BLOCK */
+.content-block {
+  max-width: 1350px; margin: 0 auto; padding: 0 32px;
+}
+.content-block h3 {
+  color: var(--primary); margin: 48px 0 24px; 
+  font-size: 2.5rem; font-weight: 900;
+}
+.content-block p { 
+  margin-bottom: 28px; color: #444; 
+  font-size: 18px; line-height: 2; 
+}
+.content-block a {
+  color: var(--tech-red); font-weight: 700; 
+  text-decoration: none;
+  border-bottom: 3px solid transparent; 
+  transition: 0.3s;
+}
+.content-block a:hover { 
+  border-color: var(--tech-red); 
+  color: var(--tech-orange); 
+}
+.content-block ul {
+  margin: 32px 0; padding-left: 0; list-style: none;
+}
+.content-block ul li {
+  padding: 18px 0 18px 55px; position: relative; 
+  color: #444; line-height: 1.9;
+}
+.content-block ul li::before {
+  content: '✓'; position: absolute; 
+  left: 0; top: 18px;
+  color: var(--tech-red); font-weight: 900; 
+  font-size: 26px;
+  width: 40px; height: 40px;
+  background: rgba(220,20,60,0.18);
+  border-radius: 50%;
+  display: flex; align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 20px rgba(220,20,60,0.35);
+}
+.highlight-box {
+  background: linear-gradient(135deg, rgba(220,20,60,0.18), rgba(255,107,53,0.28));
+  padding: 48px; border-radius: 28px; margin: 48px 0;
+  border-left: 14px solid var(--tech-red);
+  box-shadow: 0 18px 60px rgba(220,20,60,0.35);
+  position: relative;
+}
+.highlight-box::before {
+  content: '⚠️'; position: absolute;
+  top: 28px; right: 28px;
+  font-size: 55px; opacity: 0.25;
+}
+.highlight-box p { 
+  margin-bottom: 0; font-size: 19px; 
+  font-weight: 600; position: relative; z-index: 1;
+  color: var(--dark);
+}
+.warning-box {
+  background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(247,184,1,0.25));
+  padding: 42px; border-radius: 25px; margin: 42px 0;
+  border: 4px solid var(--tech-orange);
+  box-shadow: 0 15px 50px rgba(255,107,53,0.3);
+}
+
+/* NITROX SECTION */
+.nitrox-section {
+  background: var(--gradient-nitrox);
+  color: white; padding: 115px 5%;
+  position: relative; overflow: hidden;
+}
+.nitrox-section::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom/cover no-repeat;
+  opacity: 0.3;
+}
+.nitrox-content {
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto;
+  text-align: center;
+}
+.nitrox-content h2 {
+  font-size: clamp(2.5rem, 5vw, 3.8rem);
+  margin-bottom: 25px; font-weight: 900;
+}
+.nitrox-content p {
+  font-size: 20px; margin-bottom: 35px;
+  opacity: 0.96; line-height: 1.85;
+  max-width: 900px; margin-left: auto; margin-right: auto;
+}
+.nitrox-benefits {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px; margin-top: 60px;
+}
+.nitrox-benefit {
+  background: rgba(255,255,255,0.15);
+  padding: 40px; border-radius: 25px;
+  backdrop-filter: blur(10px);
+  border: 3px solid rgba(255,255,255,0.25);
+  transition: 0.5s;
+}
+.nitrox-benefit:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-10px);
+}
+.nitrox-benefit i {
+  font-size: 50px; margin-bottom: 20px;
+  display: block; color: var(--tech-yellow);
+}
+.nitrox-benefit h4 {
+  font-size: 22px; margin-bottom: 12px;
+  font-weight: 800;
+}
+.nitrox-benefit p {
+  font-size: 16px; opacity: 0.9;
+  margin: 0;
+}
+
+/* SAFETY WARNING */
+.safety-panel {
+  background: var(--gradient-tech);
+  color: white; padding: 60px;
+  border-radius: 30px; margin: 50px 0;
+  box-shadow: 0 20px 70px rgba(220,20,60,0.5);
+  position: relative; overflow: hidden;
+}
+.safety-panel::before {
+  content: '⚠'; position: absolute;
+  top: 20px; right: 30px;
+  font-size: 120px; opacity: 0.15;
+}
+.safety-panel h3 {
+  color: white; font-size: 2.5rem;
+  margin-bottom: 25px; position: relative; z-index: 1;
+}
+.safety-panel ul {
+  position: relative; z-index: 1;
+  list-style: none; margin: 0; padding: 0;
+}
+.safety-panel ul li {
+  padding: 15px 0 15px 50px;
+  font-size: 18px; line-height: 1.8;
+  position: relative;
+}
+.safety-panel ul li::before {
+  content: '!'; position: absolute;
+  left: 0; top: 15px;
+  width: 35px; height: 35px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  display: flex; align-items: center;
+  justify-content: center;
+  font-weight: 900; font-size: 22px;
+}
+
+/* CONTACT */
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; 
+  gap: 75px; max-width: 1450px; margin: 0 auto;
+}
+.contact-info-box {
+  background: var(--gradient-deep);
+  color: white;
+  padding: 65px; border-radius: 32px;
+  box-shadow: 0 22px 70px rgba(10,36,99,0.45);
+  position: relative; overflow: hidden;
+}
+.contact-info-box::before {
+  content: ''; position: absolute;
+  top: -120px; right: -120px;
+  width: 350px; height: 350px;
+  background: rgba(220,20,60,0.15);
+  border-radius: 50%;
+}
+.contact-info-box h3 {
+  color: var(--tech-red); margin-bottom: 40px; 
+  font-size: 32px; font-weight: 900;
+  position: relative; z-index: 1;
+  font-family: 'Orbitron', sans-serif;
+}
+.contact-item {
+  display: flex; gap: 28px; margin-bottom: 38px; 
+  align-items: flex-start;
+  position: relative; z-index: 1;
+}
+.contact-icon {
+  background: rgba(220,20,60,0.3); 
+  color: var(--tech-red); 
+  width: 75px; height: 75px;
+  border-radius: 50%; display: flex; 
+  align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 28px;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.35);
+  border: 4px solid rgba(220,20,60,0.5);
+}
+.contact-item h4 { 
+  color: var(--tech-red); margin-bottom: 11px; 
+  font-size: 21px; font-weight: 800;
+}
+.contact-item p, .contact-item a { 
+  color: rgba(255,255,255,0.93); 
+  text-decoration: none; 
+  font-size: 17px; line-height: 1.8;
+}
+.contact-item a:hover { color: var(--tech-red); }
+.contact-form {
+  background: white; padding: 60px;
+  border-radius: 32px;
+  box-shadow: 0 22px 70px rgba(0,0,0,0.14);
+  border: 4px solid rgba(220,20,60,0.2);
+}
+.contact-form h3 {
+  color: var(--primary); margin-bottom: 32px;
+  font-size: 32px; font-weight: 900;
+}
+.contact-form input, 
+.contact-form select,
+.contact-form textarea {
+  width: 100%; padding: 24px 28px; 
+  margin-bottom: 28px;
+  border: 3px solid #e0e6ed; 
+  border-radius: 22px;
+  font-family: inherit; font-size: 17px; 
+  transition: 0.3s;
+}
+.contact-form input:focus, 
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none; border-color: var(--tech-red);
+  box-shadow: 0 0 0 8px rgba(220,20,60,0.2);
+}
+.contact-form textarea { 
+  min-height: 190px; resize: vertical; 
+}
+
+/* MAP */
+.map-section { padding: 0; }
+.map-section iframe { 
+  width: 100%; height: 650px; border: 0; 
+  display: block; filter: grayscale(0.3); 
+}
+
+/* CTA BANNER */
+.cta-banner {
+  background: var(--gradient-tech);
+  padding: 110px 5%; text-align: center; 
+  color: white; position: relative;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1600') center/cover;
+  opacity: 0.15; z-index: 0;
+}
+.cta-content {
+  position: relative; z-index: 1; 
+  max-width: 1050px; margin: 0 auto;
+}
+.cta-banner h2 { 
+  font-size: clamp(2.5rem, 6vw, 4.5rem); 
+  margin-bottom: 26px; font-weight: 900;
+  font-family: 'Orbitron', sans-serif;
+}
+.cta-banner p { 
+  font-size: 22px; margin-bottom: 45px; 
+  opacity: 0.97; line-height: 1.85;
+}
+
+/* FOOTER */
+footer {
+  background: linear-gradient(135deg, var(--dark), #000b1f);
+  color: white; padding: 85px 5% 38px;
+}
+.footer-grid {
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 65px; max-width: 1550px; margin: 0 auto 65px;
+}
+.footer-col h4 {
+  color: var(--tech-red); margin-bottom: 32px; 
+  font-size: 24px;
+  font-family: 'Orbitron', sans-serif; 
+  font-weight: 900;
+}
+.footer-col p, .footer-col li { 
+  font-size: 16px; opacity: 0.94; 
+  margin-bottom: 16px; line-height: 1.95; 
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li a { 
+  color: white; text-decoration: none; 
+  transition: 0.3s; cursor: pointer; 
+}
+.footer-col ul li a:hover { 
+  color: var(--tech-red); padding-left: 14px; 
+}
+.social-icons { 
+  display: flex; gap: 22px; margin-top: 28px; 
+}
+.social-icons a {
+  width: 60px; height: 60px; 
+  background: rgba(220,20,60,0.2);
+  border-radius: 50%; display: flex; 
+  align-items: center; justify-content: center;
+  color: white; text-decoration: none; 
+  transition: 0.5s;
+  border: 3px solid rgba(220,20,60,0.4);
+  font-size: 24px;
+}
+.social-icons a:hover { 
+  background: var(--tech-red); 
+  transform: translateY(-10px) rotate(360deg);
+  box-shadow: 0 18px 50px rgba(220,20,60,0.8);
+  border-color: var(--tech-red);
+}
+.footer-bottom {
+  text-align: center; padding-top: 38px;
+  border-top: 3px solid rgba(220,20,60,0.3); 
+  font-size: 16px; opacity: 0.93;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-links {
+    position: fixed; top: 86px; right: -100%; 
+    width: 92%; height: 100vh;
+    background: var(--dark); 
+    flex-direction: column; padding: 65px 55px;
+    transition: 0.6s; gap: 32px; 
+    box-shadow: -14px 0 60px rgba(0,0,0,0.7);
+  }
+  .nav-links.show { right: 0; }
+  .menu-toggle { display: block; }
+  .contact-wrap, .depth-grid { 
+    grid-template-columns: 1fr; gap: 55px;
+  }
+  .section { padding: 90px 5%; }
+  .hero { min-height: 680px; }
+}
+
+@media (max-width: 600px) {
+  .tech-grid, .nitrox-benefits {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="logo">
+    <i class="fas fa-circle-notch"></i> TechDive
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a class="nav-link active" data-page="home">Home</a></li>
+    <li><a class="nav-link" data-page="courses">Tech Courses</a></li>
+    <li><a class="nav-link" data-page="nitrox">Nitrox</a></li>
+    <li><a class="nav-link" data-page="safety">Safety</a></li>
+    <li><a class="nav-link" data-page="contact">Contact</a></li>
+  </ul>
+  <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('show')">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+
+<!-- ============ HOME PAGE ============ -->
+<div class="page active" id="home">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">⚙️ ADVANCED TECHNICAL DIVING ⚙️</div>
+      <h1><span>TECHNICAL</span><br>DIVING INDONESIA</h1>
+      <p>Push beyond recreational limits with professional technical diving training. Nitrox, trimix, deep diving, and advanced courses at Blue Marlin's specialized tech facility.</p>
+      <div class="btn-group">
+        <a href="https://bluemarlingilitrawangan.com/" target="_blank" class="btn btn-primary">Start Tech Training</a>
+        <a class="btn btn-outline nav-link" data-page="courses">View Courses</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <span class="subtitle">BEYOND RECREATIONAL LIMITS</span>
+      <h2>Technical Diving Excellence</h2>
+      <p>Comprehensive technical diver training from beginner nitrox through advanced trimix and beyond</p>
+    </div>
+    <div class="content-block">
+      <p>Embarking on <a href="https://bluemarlingilitrawangan.com/" target="_blank"><strong>technical diving indonesia</strong></a> represents a transformative evolution in your underwater capabilities — the progression from recreational diving's inherent limitations to the freedoms and challenges of technical diving. At Blue Marlin Dive, our specialized technical diving programs open access to depths, environments, and experiences impossible within recreational diving parameters. Whether your interests include deep wreck penetration, extended bottom times on pristine reefs, cave diving, or the pursuit of diving as serious technical sport, our comprehensive technical training provides the knowledge, skills, and certifications necessary to pursue these advanced underwater ambitions safely and competently.</p>
+
+      <p>Our <a href="https://g.page/r/CZ4ay9VWZT6mEAE" target="_blank"><strong>tech diving gili trawangan</strong></a> programs benefit from our extensive experience developing technical divers, specialized equipment inventory, dedicated technical diving facilities including gas blending capabilities, and instructor team with credentials spanning multiple technical diving agencies. The waters surrounding Gili Trawangan provide excellent technical training environments with deep walls, varied bottom compositions, and protected areas suitable for skill development before progressing to more demanding technical dive sites throughout Indonesia.</p>
+
+      <h3>What is Technical Diving?</h3>
+      <p>Technical diving encompasses any diving that exceeds the depth, time, or overhead environment limitations imposed on recreational diving. This includes dives deeper than 40 meters (130 feet), dives requiring staged decompression stops during ascent, penetration into overhead environments like wrecks or caves where direct ascent to the surface is impossible, and dives using gas mixtures other than standard air or recreational nitrox. Technical diving requires specialized equipment configurations, advanced training in decompression theory and gas management, meticulous planning, and disciplined execution of dive plans with significant consequences for errors.</p>
+
+      <p>The <strong>technical diving indonesia</strong> community recognizes that technical diving isn't simply "deeper recreational diving" — it's a fundamentally different activity requiring different mindsets, equipment, training, and risk management approaches. Technical divers accept controlled risks in exchange for access to extraordinary underwater experiences, but these risks must be understood, managed, and mitigated through proper training, equipment, planning, and execution. Our technical training programs emphasize not just how to execute technical dives but also how to think like technical divers, making conservative decisions that prioritize safety while enabling ambitious diving objectives.</p>
+
+      <div class="highlight-box">
+        <p><strong>⚠️ Technical Diving Reality</strong> — Technical diving involves real risks including decompression sickness, oxygen toxicity, nitrogen narcosis, equipment failures at depth, and potentially life-threatening emergencies. Comprehensive training, quality equipment, conservative planning, and disciplined execution are essential for safe technical diving.</p>
+      </div>
+
+      <p>The pathway into technical diving typically begins with <strong>nitrox diving gili islands</strong> certification, introducing enriched air nitrox (EANx) as your first step beyond standard air diving. Nitrox provides extended bottom times within recreational depth limits while introducing concepts like oxygen exposure management, gas analysis, and dive planning with mixed gases — foundational knowledge for all technical diving. From there, progression continues through advanced nitrox, decompression procedures, extended range diving, trimix training, and potentially into specialized technical disciplines like cave diving, wreck penetration, or rebreather diving.</p>
+
+      <h3>Blue Marlin Technical Diving Facilities</h3>
+      <p>Our technical diving programs operate from facilities specifically equipped to support technical training and operations. Our gas blending station can produce nitrox mixes from 21% through 100% oxygen, as well as trimix blends for deep diving applications. Dedicated technical equipment including twinsets, stage bottles, specialized regulators, and technical diving computers are available for training use. Our instructor team maintains certifications across multiple technical diving agencies including TDI, IANTD, and others, providing diverse perspectives on technical diving approaches and philosophies.</p>
+
+      <p>The comprehensive support infrastructure extends beyond equipment and facilities to include detailed dive planning resources, access to technical diving reference materials, connections to Indonesia's technical diving community, and ongoing mentorship as you progress through increasingly advanced technical certifications. Many of our technical students return regularly for advanced training, technical diving trips to world-class Indonesian technical sites, and the camaraderie of diving with others who share their passion for technical diving's challenges and rewards.</p>
+
+      <p>For those ready to explore the most exciting underwater environments through specialized technical diving, our comprehensive <a href="https://YOUR-SITENAME.atwebpages.com" target="_blank">marine wildlife encounters</a> combine technical diving capabilities with extraordinary opportunities to experience Indonesia's most spectacular marine life in their natural habitats.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--gray);">
+    <div class="section-title">
+      <span class="subtitle">COMPREHENSIVE TRAINING</span>
+      <h2>Technical Diving Courses</h2>
+      <p>Progressive training pathways from entry-level nitrox through advanced technical certifications</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon"><i class="fas fa-flask"></i></div>
+        <h3>Enriched Air Nitrox</h3>
+        <p>Your entry into gas diving, learning to use oxygen-enriched air for extended bottom times and shorter surface intervals.</p>
+        <ul class="tech-features">
+          <li><i class="fas fa-check-circle"></i> EANx Theory & Physiology</li>
+          <li><i class="fas fa-check-circle"></i> Oxygen Exposure Management</li>
+          <li><i class="fas fa-check-circle"></i> Gas Analysis Procedures</li>
+          <li><i class="fas fa-check-circle"></i> Nitrox Dive Planning</li>
+          <li><i class="fas fa-check-circle"></i> Up to 40% Oxygen</li>
+        </ul>
+        <span class="tech-level">ENTRY LEVEL</span>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>Advanced Nitrox</h3>
+        <p>Extended nitrox training covering oxygen-rich decompression gases and acceleration techniques.</p>
+        <ul class="tech-features">
+          <li><i class="fas fa-check-circle"></i> Up to 100% Oxygen</li>
+          <li><i class="fas fa-check-circle"></i> Decompression Gas Use</li>
+          <li><i class="fas fa-check-circle"></i> Stage Bottle Procedures</li>
+          <li><i class="fas fa-check-circle"></i> Gas Switching Techniques</li>
+          <li><i class="fas fa-check-circle"></i> Accelerated Deco</li>
+        </ul>
+        <span class="tech-level">INTERMEDIATE</span>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-icon"><i class="fas fa-clock"></i></div>
+        <h3>Decompression Procedures</h3>
+        <p>Learn to plan and execute dives requiring staged decompression stops during ascent.</p>
+        <ul class="tech-features">
+          <li><i class="fas fa-check-circle"></i> Deco Theory & Planning</li>
+          <li><i class="fas fa-check-circle"></i> Multiple Gas Management</li>
+          <li><i class="fas fa-check-circle"></i> Deep Stop Procedures</li>
+          <li><i class="fas fa-check-circle"></i> Emergency Deco Protocol</li>
+          <li><i class="fas fa-check-circle"></i> Extended Runtime</li>
+        </ul>
+        <span class="tech-level">TECHNICAL</span>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-icon"><i class="fas fa-arrow-down"></i></div>
+        <h3>Extended Range</h3>
+        <p>Push depth limits beyond recreational maximums with proper training and equipment.</p>
+        <ul class="tech-features">
+          <li><i class="fas fa-check-circle"></i> Depths to 55 meters</li>
+          <li><i class="fas fa-check-circle"></i> Twinset Configurations</li>
+          <li><i class="fas fa-check-circle"></i> Deep Diving Procedures</li>
+          <li><i class="fas fa-check-circle"></i> Narcosis Management</li>
+          <li><i class="fas fa-check-circle"></i> Complex Dive Planning</li>
+        </ul>
+        <span class="tech-level">ADVANCED</span>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-icon"><i class="fas fa-wind"></i></div>
+        <h3>Trimix Diving</h3>
+        <p>Master helium-based breathing gases for extreme depth diving with reduced narcosis.</p>
+        <ul class="tech-features">
+          <li><i class="fas fa-check-circle"></i> Helium Theory</li>
+          <li><i class="fas fa-check-circle"></i> Trimix Gas Planning</li>
+          <li><i class="fas fa-check-circle"></i> Depths Beyond 60m</li>
+          <li><i class="fas fa-check-circle"></i> Multiple Deco Gases</li>
+          <li><i class="fas fa-check-circle"></i> Advanced Gas Switching</li>
+        </ul>
+        <span class="tech-level">EXPERT</span>
+      </div>
+
+      <div class="tech-card">
+        <div class="tech-icon"><i class="fas fa-tools"></i></div>
+        <h3>Technical Equipment</h3>
+        <p>Specialized training in technical diving equipment configurations, maintenance, and procedures.</p>
+        <ul class="tech-features">
+          <li><i class="fas fa-check-circle"></i> Twinset Configuration</li>
+          <li><i class="fas fa-check-circle"></i> Stage/Deco Rigging</li>
+          <li><i class="fas fa-check-circle"></i> Technical BC Systems</li>
+          <li><i class="fas fa-check-circle"></i> Redundancy Planning</li>
+          <li><i class="fas fa-check-circle"></i> Equipment Maintenance</li>
+        </ul>
+        <span class="tech-level">ESSENTIAL</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="depth-section">
+    <div class="depth-content">
+      <div class="section-title">
+        <h2 style="color: white;">Progressive Depth Training</h2>
+        <p style="color: rgba(255,255,255,0.9);">Structured advancement through increasing depth limits with proper training at each level</p>
+      </div>
+      <div class="depth-grid">
+        <div class="depth-text">
+          <h2>Beyond Recreational Limits</h2>
+          <p>Technical diving training follows structured progressions that gradually increase depth exposure while developing the knowledge, skills, and experience necessary to manage the physiological and logistical challenges of deeper diving. Each certification level builds upon previous training, ensuring you possess appropriate foundations before advancing to more demanding depths and longer decompression obligations.</p>
+          <p>Our conservative approach to technical training emphasizes thorough skill mastery at each level before progression. We believe that safe technical diving results from competence, not just certification cards. Our instructors will challenge you to demonstrate genuine mastery of each skill set, knowing that your life may literally depend on these abilities during future technical dives.</p>
+          <ul>
+            <li>Progressive depth exposure with proper training</li>
+            <li>Comprehensive decompression theory at each level</li>
+            <li>Equipment configurations matched to depth requirements</li>
+            <li>Gas planning appropriate to maximum operating depths</li>
+            <li>Emergency procedures practiced extensively</li>
+          </ul>
+        </div>
+        <div class="depth-visual">
+          <div class="depth-levels">
+            <div class="depth-level">
+              <div class="depth-meter">18m</div>
+              <div class="depth-info">
+                <h4>Recreational Limit</h4>
+                <p>Standard recreational diving maximum depth</p>
+              </div>
+            </div>
+            <div class="depth-level">
+              <div class="depth-meter">30m</div>
+              <div class="depth-info">
+                <h4>Advanced Recreational</h4>
+                <p>Advanced Open Water certification depth</p>
+              </div>
+            </div>
+            <div class="depth-level">
+              <div class="depth-meter">40m</div>
+              <div class="depth-info">
+                <h4>Deep Specialty</h4>
+                <p>Maximum recreational diving limit</p>
+              </div>
+            </div>
+            <div class="depth-level">
+              <div class="depth-meter">45m</div>
+              <div class="depth-info">
+                <h4>Entry Technical</h4>
+                <p>Decompression procedures training</p>
+              </div>
+            </div>
+            <div class="depth-level">
+              <div class="depth-meter">55m</div>
+              <div class="depth-info">
+                <h4>Extended Range</h4>
+                <p>Air-based technical diving limit</p>
+              </div>
+            </div>
+            <div class="depth-level">
+              <div class="depth-meter">70m+</div>
+              <div class="depth-info">
+                <h4>Trimix Depths</h4>
+                <p>Helium-based gas for extreme depths</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ COURSES PAGE ============ -->
+<div class="page" id="courses">
+  <section class="section">
+    <div class="section-title">
+      <span class="subtitle">DETAILED CURRICULUM</span>
+      <h2>Technical Course Details</h2>
+      <p>Comprehensive information about our technical diving training programs</p>
+    </div>
+    <div class="content-block">
+      <h3>Enriched Air Nitrox Certification</h3>
+      <p>The Enriched Air Nitrox course serves as most divers' introduction to breathing gases other than standard air, representing the first step into the broader world of technical diving. Nitrox diving uses oxygen-enriched air (typically 32% or 36% oxygen versus air's 21%) to extend bottom times within recreational depth limits while reducing nitrogen absorption. The course covers oxygen physiology and toxicity risks, maximum operating depths for different nitrox mixtures, enriched air dive planning using dive computers or tables, gas analysis procedures ensuring tank contents match expectations, and equipment considerations specific to oxygen-rich breathing gases.</p>
+
+      <p>Nitrox certification requires no additional dives beyond knowledge development and gas analysis practice, making it accessible to recently certified divers. However, the concepts introduced — oxygen exposure limits, equivalent air depths, gas-specific dive planning — provide foundational knowledge essential for all subsequent technical training. Many recreational divers pursuing nitrox certification never progress beyond recreational diving, simply enjoying the extended bottom times and increased safety margins nitrox provides within normal recreational depth limits.</p>
+
+      <div class="warning-box">
+        <h4 style="color: var(--tech-orange); margin-bottom: 14px;"><i class="fas fa-exclamation-triangle"></i> Oxygen Toxicity Warning</h4>
+        <p style="margin: 0; color: #333;">Breathing high-percentage oxygen at depth creates risks of central nervous system oxygen toxicity, potentially causing convulsions underwater with fatal consequences. Proper training in maximum operating depths and oxygen exposure management is essential for safe nitrox diving.</p>
+      </div>
+
+      <h3>Advanced Nitrox & Decompression Procedures</h3>
+      <p>These courses, often taught together, represent serious entry into technical diving. Advanced Nitrox extends oxygen percentages up to 100% oxygen, typically used as decompression gas during staged ascents. Decompression Procedures training teaches planning and execution of dives requiring mandatory decompression stops, fundamentally different from recreational "no-decompression" diving where direct ascent to the surface remains possible throughout the dive. The combined training covers decompression theory and physiology, use of multiple breathing gases during single dives, stage bottle rigging and management, gas switching procedures, deep stop protocols, emergency decompression procedures, and managing task loading during complex technical dives.</p>
+
+      <p>Training dives typically progress from simple single-stage decompression dives using one decompression gas through increasingly complex profiles with multiple gas switches and extended decompression obligations. Students learn to manage the mental and physical demands of technical diving while maintaining precise depth control, executing planned gas switches, monitoring teammates, and handling potential equipment problems — all while potentially facing significant decompression obligations preventing immediate ascent to the surface.</p>
+
+      <h3>Extended Range & Trimix Training</h3>
+      <p>Extended Range courses push depth limits beyond standard technical diving maximums, typically to 55 meters, while Trimix training introduces helium-based breathing gases enabling dives to extreme depths with reduced nitrogen narcosis. These represent the apex of recreational-technical diving training, preparing divers for the most demanding underwater environments and longest decompression obligations. Training covers helium physiology and high-pressure nervous syndrome, trimix gas planning and blending, managing extreme depths and associated risks, extended decompression with multiple gases, cold water and equipment considerations, and the psychological demands of extreme diving.</p>
+
+      <p>These courses attract divers pursuing specific objectives — deep wreck exploration, cave diving, or simply pushing personal limits under controlled conditions. The training is demanding, the equipment investments substantial, and the risks real. Success requires not just completing certification requirements but developing genuine competence, conservative judgment, and realistic self-assessment of abilities and limitations.</p>
+    </div>
+  </section>
+
+  <section class="safety-panel">
+    <h3>Critical Safety Considerations</h3>
+    <ul>
+      <li>Technical diving involves accepting risks of serious injury or death in exchange for access to extraordinary diving opportunities</li>
+      <li>Proper training from qualified instructors is absolutely essential — shortcuts in technical training can prove fatal</li>
+      <li>Quality equipment specifically designed for technical diving is required — recreational gear is inadequate</li>
+      <li>Conservative dive planning with appropriate safety margins must be maintained on every technical dive</li>
+      <li>Physical and mental fitness appropriate to technical diving's demands is essential</li>
+      <li>Ongoing training, practice, and skills maintenance are required to dive safely at technical levels</li>
+      <li>Understanding your personal limits and maintaining discipline to stay within them is critical</li>
+    </ul>
+  </section>
+</div>
+
+<!-- ============ NITROX PAGE ============ -->
+<div class="page" id="nitrox">
+  <section class="nitrox-section">
+    <div class="nitrox-content">
+      <div class="section-title">
+        <h2 style="color: white;">Nitrox Diving Advantages</h2>
+        <p style="color: rgba(255,255,255,0.9);">Why enriched air nitrox has become the standard for serious recreational and technical divers</p>
+      </div>
+      <p>Enriched Air Nitrox (EANx) has evolved from specialized technical diving gas to mainstream recreational diving standard, with the majority of serious divers now nitrox-certified. The advantages extend beyond simple bottom time extension to include safety benefits, reduced fatigue, and flexibility in dive planning that make nitrox the preferred breathing gas for most diving applications within recreational depth limits.</p>
+      <div class="nitrox-benefits">
+        <div class="nitrox-benefit">
+          <i class="fas fa-clock"></i>
+          <h4>Extended Bottom Time</h4>
+          <p>Reduced nitrogen absorption means significantly longer no-decompression limits at typical diving depths.</p>
+        </div>
+        <div class="nitrox-benefit">
+          <i class="fas fa-shield-alt"></i>
+          <h4>Increased Safety Margin</h4>
+          <p>Lower nitrogen loading provides additional safety buffer against decompression sickness risks.</p>
+        </div>
+        <div class="nitrox-benefit">
+          <i class="fas fa-battery-full"></i>
+          <h4>Reduced Fatigue</h4>
+          <p>Many divers report feeling less tired after nitrox dives compared to equivalent air dives.</p>
+        </div>
+        <div class="nitrox-benefit">
+          <i class="fas fa-sync-alt"></i>
+          <h4>Shorter Surface Intervals</h4>
+          <p>Faster nitrogen offgassing enables shorter waits between repetitive dives.</p>
+        </div>
+        <div class="nitrox-benefit">
+          <i class="fas fa-calendar-check"></i>
+          <h4>Multiple Dive Days</h4>
+          <p>Reduced cumulative nitrogen loading over multi-day dive trips enhances safety.</p>
+        </div>
+        <div class="nitrox-benefit">
+          <i class="fas fa-graduation-cap"></i>
+          <h4>Technical Foundation</h4>
+          <p>Nitrox training introduces concepts essential for future technical diving education.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="content-block">
+      <h3>Understanding Enriched Air Nitrox</h3>
+      <p>Standard air contains approximately 21% oxygen and 79% nitrogen. Enriched Air Nitrox increases oxygen percentage (typically to 32% or 36%) while correspondingly reducing nitrogen content. This altered ratio provides the extended no-decompression limits and other benefits nitrox divers enjoy. However, increased oxygen percentage creates new considerations — primarily oxygen toxicity risks at depths that would be safe breathing air.</p>
+
+      <p>Every nitrox mixture has a Maximum Operating Depth (MOD) beyond which oxygen partial pressure reaches dangerous levels. EAN32 (32% oxygen) has an MOD of approximately 34 meters, while EAN36 reaches its MOD at about 29 meters. Exceeding these depths risks central nervous system oxygen toxicity, potentially causing convulsions underwater with obviously catastrophic consequences. Proper nitrox training emphasizes calculating and respecting MOD limits for whatever nitrox mixture you're diving.</p>
+
+      <h3>Nitrox Dive Planning</h3>
+      <p>Planning nitrox dives requires considering both oxygen exposure limits and nitrogen absorption. Most recreational nitrox diving uses dive computers programmed for the specific nitrox mixture being breathed, automatically calculating no-decompression limits based on reduced nitrogen content while monitoring oxygen exposure to ensure safe limits aren't exceeded. Divers must analyze tank contents before every dive, verifying oxygen percentage matches expectations and calculating appropriate MOD for that mixture.</p>
+
+      <p>The discipline of gas analysis and mixture-specific dive planning introduced through nitrox certification proves essential for all technical diving. Even if you never progress beyond recreational depths, nitrox training instills habits of verifying breathing gas contents, calculating gas-specific parameters, and planning dives around multiple limiting factors rather than simply following dive computer guidance blindly.</p>
+
+      <h3>Equipment Considerations</h3>
+      <p>Nitrox up to 40% oxygen can typically be used with standard scuba equipment without special oxygen cleaning, though some manufacturers and training agencies recommend oxygen-compatible equipment even for recreational nitrox percentages. Nitrox diving requires dedicated nitrox-marked equipment, oxygen analyzers for gas analysis, and dive computers capable of nitrox calculations or tables specific to enriched air mixtures being used.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SAFETY PAGE ============ -->
+<div class="page" id="safety">
+  <section class="section">
+    <div class="section-title">
+      <span class="subtitle">CRITICAL PROTOCOLS</span>
+      <h2>Technical Diving Safety</h2>
+      <p>Essential safety considerations, equipment requirements, and risk management for technical diving</p>
+    </div>
+    <div class="content-block">
+      <p>Technical diving safety demands fundamentally different approaches than recreational diving. The inability to make direct emergency ascents to the surface, extended exposure to high partial pressures of nitrogen and oxygen, equipment complexity, and potential for catastrophic consequences from errors require meticulous planning, quality equipment, comprehensive training, and disciplined execution of established protocols. Technical divers who survive long enough to become experienced universally embrace conservative approaches, understanding that pushing limits in technical diving creates real risks of serious injury or death.</p>
+
+      <h3>The Rule of Thirds Gas Management</h3>
+      <p>Technical divers typically plan gas consumption using "rule of thirds" or even more conservative margins. One-third of gas supply is allocated for the outbound portion of the dive, one-third for return, and one-third held as reserve for emergencies. This ensures that if you or your buddy experiences total gas loss at the furthest point of penetration, sufficient gas remains in the working diver's tanks to bring both divers safely back to the exit while managing any additional problems that might arise. Recreational divers often surface with minimal gas remaining; technical divers completing dives with less than one-third reserve have violated fundamental safety protocols.</p>
+
+      <h3>Redundancy and Backup Systems</h3>
+      <p>Technical diving equipment configurations emphasize redundancy for all critical systems. Twinset configurations with dual regulators ensure gas supply continues even if one regulator fails. Stage bottles provide additional gas and enable gas switches if primary supply becomes compromised. Backup lights, depth gauges, timing devices, and cutting tools ensure that failure of any single piece of equipment doesn't create life-threatening emergencies. The technical diving philosophy assumes equipment will fail and plans accordingly, rather than hoping failures won't occur.</p>
+
+      <div class="highlight-box">
+        <p><strong>⚠️ Technical Diving Realities</strong> — Technical diving has injured and killed many well-trained, experienced divers. The risks are real, the consequences potentially fatal. Conservative planning, quality equipment, ongoing training, and honest self-assessment of abilities are essential for anyone pursuing technical diving.</p>
+      </div>
+
+      <h3>Team Diving and Communication</h3>
+      <p>Technical diving emphasizes team diving with clearly defined roles, communication protocols, and mutual support expectations. Unlike recreational diving where buddy separation is inconvenient but manageable, technical diving often makes buddy separation potentially fatal. Team members must remain in contact, monitor each other continuously, communicate effectively even in limited visibility or high task loading situations, and execute emergency procedures smoothly if problems arise. Technical diving teams train together extensively, developing familiarity with each other's equipment, communication styles, and responses to stress.</p>
+
+      <h3>Physical and Mental Fitness</h3>
+      <p>Technical diving demands higher levels of physical and mental fitness than recreational diving. The ability to manage heavy equipment, swim against current while carrying stage bottles, remain calm during emergencies, and execute complex procedures under stress requires fitness that many recreational divers don't maintain. Medical conditions that create minor risks in recreational diving may be absolute contraindications for technical diving. Honest assessment of your physical and mental capabilities, along with maintaining appropriate fitness levels, is essential for safe technical diving.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CONTACT PAGE ============ -->
+<div class="page" id="contact">
+  <section class="section">
+    <div class="section-title">
+      <span class="subtitle">START TECH TRAINING</span>
+      <h2>Contact Technical Diving Team</h2>
+      <p>Ready to begin technical diving training? Questions about our programs? Connect with our tech instructors</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info-box">
+        <h3>Tech Diving Info</h3>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Technical Facility</h4>
+            <p>Blue Marlin Dive<br>Main Beach Road<br>Gili Trawangan, Indonesia</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Phone & WhatsApp</h4>
+            <p><a href="tel:+6282147850413">+62 (0)821-4785-0413</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <h4>Email Address</h4>
+            <p><a href="mailto:info@bluemarlingilitrawangan.com">info@bluemarlingilitrawangan.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Office Hours</h4>
+            <p>Daily: 10:00 AM - 10:00 PM<br>Tech training by arrangement</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-globe"></i></div>
+          <div>
+            <h4>Website</h4>
+            <p><a href="https://bluemarlingilitrawangan.com/" target="_blank">bluemarlingilitrawangan.com</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Tech Course Enquiry</h3>
+        <form onsubmit="event.preventDefault(); alert('Thank you! Our technical diving team will contact you within 48 hours.');">
+          <input type="text" placeholder="Full Name *" required>
+          <input type="email" placeholder="Email Address *" required>
+          <input type="tel" placeholder="Phone Number (with country code)">
+          <select required>
+            <option value="">Select Course Interest *</option>
+            <option>Enriched Air Nitrox</option>
+            <option>Advanced Nitrox</option>
+            <option>Decompression Procedures</option>
+            <option>Extended Range</option>
+            <option>Trimix</option>
+            <option>Technical Equipment</option>
+            <option>Not Sure - Need Guidance</option>
+          </select>
+          <input type="text" placeholder="Current Certifications (e.g., Advanced, Rescue, Divemaster)">
+          <input type="number" placeholder="Total Logged Dives" min="0">
+          <textarea placeholder="Tell us about your diving experience, technical diving goals, any previous tech training, and questions you have..." required></textarea>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.7891!2d116.0395!3d-8.3490!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sGili+Trawangan!5e0!3m2!1sen!2sid!4v1700000000000" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4><i class="fas fa-circle-notch"></i> TechDive Blue Marlin</h4>
+      <p>Advanced technical diving training in Indonesia. Nitrox, trimix, decompression procedures, and specialized technical courses with expert instructors.</p>
+      <div class="social-icons">
+        <a href="https://web.facebook.com/BlueMarlinGiliTrawangan" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/bluemarlindivegilit/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/user/BlueMarlinMedia" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Navigation</h4>
+      <ul>
+        <li><a class="nav-link" data-page="home">Home</a></li>
+        <li><a class="nav-link" data-page="courses">Tech Courses</a></li>
+        <li><a class="nav-link" data-page="nitrox">Nitrox Training</a></li>
+        <li><a class="nav-link" data-page="safety">Safety Protocols</a></li>
+        <li><a class="nav-link" data-page="contact">Contact Tech Team</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Technical Programs</h4>
+      <ul>
+        <li><a href="https://bluemarlingilitrawangan.com/" target="_blank">Nitrox Certification</a></li>
+        <li><a href="https://g.page/r/CZ4ay9VWZT6mEAE" target="_blank">Technical Diving</a></li>
+        <li><a href="https://bluemarlingilitrawangan.com/" target="_blank">Decompression Training</a></li>
+        <li><a href="https://YOUR-SITENAME.atwebpages.com" target="_blank">Advanced Experiences</a></li>
+        <li><a href="https://bluemarlingilitrawangan.com/" target="_blank">Equipment Training</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Information</h4>
+      <p><i class="fas fa-map-marker-alt"></i> Main Beach Road<br>Gili Trawangan, Indonesia</p>
+      <p><i class="fas fa-phone"></i> <a href="tel:+6282147850413" style="color: white;">+62 (0)821-4785-0413</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:info@bluemarlingilitrawangan.com" style="color: white;">info@bluemarlingilitrawangan.com</a></p>
+      <p><i class="fas fa-clock"></i> 10:00 AM - 10:00 PM Daily</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 Blue Marlin Technical Diving - Advanced Training | Gili Trawangan, Indonesia</p>
+  </div>
+</footer>
+
+<script>
+// Page Navigation System
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetPage = this.getAttribute('data-page');
+    
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // Show target page
+    document.getElementById(targetPage).classList.add('active');
+    
+    // Update nav active states
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll(`.nav-link[data-page="${targetPage}"]`).forEach(l => l.classList.add('active'));
+    
+    // Close mobile menu
+    document.getElementById('navLinks').classList.remove('show');
+    
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// Navbar scroll effect
+window.addEventListener('scroll', function() {
+  const navbar = document.getElementById('navbar');
+  if (window.scrollY > 100) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Close mobile menu on outside click
+document.addEventListener('click', function(e) {
+  const navLinks = document.getElementById('navLinks');
+  const menuToggle = document.querySelector('.menu-toggle');
+  
+  if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+    navLinks.classList.remove('show');
+  }
+});
+</script>
+
+</body>
+</html>
